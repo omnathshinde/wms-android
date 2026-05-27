@@ -1,0 +1,13 @@
+<ion-app>
+	@if (loading()) {
+		<div class="loading-overlay">
+			<ion-spinner name="crescent" color="primary"></ion-spinner>
+		</div>
+	}
+	@if (uiLoading()) {
+		<div class="ui-loading-overlay">
+			<ion-progress-bar type="indeterminate" color="success"></ion-progress-bar>
+		</div>
+	}
+	<ion-router-outlet></ion-router-outlet>
+</ion-app>

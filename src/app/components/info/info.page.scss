@@ -1,0 +1,15 @@
+ion-item {
+	--inner-padding-top: 8px;
+	--inner-padding-bottom: 8px;
+}
+
+ion-label h3 {
+	font-weight: 600;
+	margin: 0;
+}
+
+ion-label p {
+	margin: 4px 0 0 0;
+	color: var(--ion-color-medium);
+	font-size: 0.9rem;
+}

@@ -1,0 +1,28 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+wwww/
+android/
+./angular
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Static assets
+public/
+assets/
+
+
+node_modules
+dist
+coverage
+coverage
+
+*.svg
+*.png

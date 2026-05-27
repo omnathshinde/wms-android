@@ -1,0 +1,9 @@
+import { BaseDTO } from "src/app/interfaces/common/BaseDTO";
+import { ZoneDTO } from "src/app/interfaces/models/ZoneDTO";
+
+export interface RackDTO extends BaseDTO {
+	id: number;
+	name: string;
+	zoneId: number;
+	zone: ZoneDTO;
+}

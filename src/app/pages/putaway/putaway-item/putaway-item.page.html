@@ -1,0 +1,59 @@
+<ion-header [translucent]="true" class="ion-no-border">
+	<ion-toolbar color="light">
+		<ion-buttons slot="start">
+			<ion-back-button defaultHref="/"></ion-back-button>
+		</ion-buttons>
+		<ion-title>
+			<h3>Putaway Item</h3>
+		</ion-title>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+	<ion-card color="light">
+		<div *ngIf="sletionLocation" class="ion-margin">
+			<ion-card-title class="center">{{ sletionLocation.name }}</ion-card-title>
+			<ion-card-subtitle class="center">{{ sletionLocation.barcode }}</ion-card-subtitle>
+		</div>
+		<ion-card-content class="ion-margin-top">
+			<form [formGroup]="form">
+				<ion-input
+					*ngIf="!sletionLocation"
+					#locationInput
+					formControlName="locationBarcode"
+					placeholder="Enter or scan location barcode"
+					label="Location Barcode"
+					labelPlacement="floating"
+					fill="outline"
+					class="ion-margin-bottom"
+					type="text"
+					(keyup.enter)="onScanLocation()"
+				>
+				</ion-input>
+				<ion-input
+					*ngIf="sletionLocation"
+					#materialInput
+					formControlName="materialBarcode"
+					placeholder="Enter or scan material barcode"
+					label="Material Barcode"
+					labelPlacement="floating"
+					fill="outline"
+					class="ion-margin-bottom"
+					type="text"
+					(keyup.enter)="onScanMaterial()"
+				>
+				</ion-input>
+			</form>
+			<ion-row>
+				<ion-col>
+					<ion-button expand="block" (click)="sletionLocation ? onScanMaterial() : onScanLocation()">
+						Scan
+					</ion-button>
+				</ion-col>
+				<ion-col>
+					<ion-button expand="block" color="danger" (click)="onReset()"> Clear </ion-button>
+				</ion-col>
+			</ion-row>
+		</ion-card-content>
+	</ion-card>
+</ion-content>

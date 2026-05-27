@@ -1,0 +1,14 @@
+ion-item {
+	width: 100%;
+	border: 1px solid #ccc;
+	border-radius: 0.5rem;
+}
+
+ion-tab-button.tab-active {
+	color: var(--ion-color-primary);
+	font-weight: 600;
+}
+
+ion-tab-button.tab-active ion-icon {
+	color: var(--ion-color-primary);
+}

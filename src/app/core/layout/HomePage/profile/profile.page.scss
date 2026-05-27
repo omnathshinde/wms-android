@@ -1,0 +1,23 @@
+.profile-icon {
+	font-size: 80px;
+}
+
+ion-item {
+	width: 100%;
+	border: 1px solid #ccc;
+	border-radius: 0.5rem;
+}
+
+.profile-card {
+	max-width: 350px;
+	margin: auto;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	// justify-content: center;
+	border: none;
+	box-shadow: none !important; // ✅ Removes shadow
+	border: 1px solid var(--ion-color-light); // Optional: Adds a subtle border
+	background: var(--ion-background-color); // Ensures background consistency
+}

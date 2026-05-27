@@ -1,0 +1,18 @@
+<ion-header [translucent]="true" class="ion-no-border">
+	<ion-toolbar color="light">
+		<ion-title slot="start">{{ title }}</ion-title>
+		<ion-buttons slot="end">
+			<ion-button (click)="cancel()">
+				<ion-icon name="close-outline"></ion-icon>
+			</ion-button>
+		</ion-buttons>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+	<p class="ion-text-center">{{ text }}</p>
+	<div class="ion-text-center ion-margin-top">
+		<ion-button color="success" (click)="confirm()">Confirm</ion-button>
+		<ion-button color="medium" fill="outline" (click)="cancel()">Cancel</ion-button>
+	</div>
+</ion-content>

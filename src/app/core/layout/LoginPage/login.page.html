@@ -1,0 +1,53 @@
+<ion-header class="ion-no-border">
+	<ion-toolbar color="light">
+		<ion-title>
+			<h3 class="ion-text-center">Warehouse Mangement</h3>
+		</ion-title>
+	</ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+	<div class="login-content">
+		<div class="content">
+			<div class="client-logo">
+				<img [src]="clientImage" alt="Client Logo" />
+			</div>
+		</div>
+		<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>Username</mat-label>
+				<mat-icon matSuffix>person</mat-icon>
+				<input matInput placeholder="Enter username" formControlName="username" #usernameInput />
+				<mat-error *ngIf="username?.hasError('required')"> Username is required </mat-error>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>Password</mat-label>
+				<input
+					matInput
+					[type]="hidePassword() ? 'password' : 'text'"
+					placeholder="Enter password"
+					formControlName="password"
+				/>
+				<button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()" tabindex="-1">
+					<mat-icon>{{ hidePassword() ? "visibility_off" : "visibility" }}</mat-icon>
+				</button>
+				<mat-error *ngIf="password?.hasError('required')"> Password is required </mat-error>
+			</mat-form-field>
+
+			<div class="options">
+				<a href="#" class="forgot-link" (click)="onForgotPassword(); $event.preventDefault()">
+					Forgot password?
+				</a>
+			</div>
+
+			<ion-button expand="block" type="submit" color="primary" class="full-width" [disabled]="loginForm.invalid">
+				<span>Login</span>
+			</ion-button>
+		</form>
+
+		<div class="content">
+			<p>Powered by</p>
+			<img [src]="logoImage" alt="Powered by Logo" />
+		</div>
+	</div>
+</ion-content>

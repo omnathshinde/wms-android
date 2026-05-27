@@ -1,0 +1,16 @@
+<ion-list lines="none" class="ion-padding-horizontal">
+	@if (appMenus.length > 0) {
+		@for (item of appMenus; track item.route) {
+			<ion-item color="light" [routerLink]="item.route" button class="ion-margin-top">
+				<ion-icon slot="start" [name]="item.icon" [color]="item.color"></ion-icon>
+				<ion-label>{{ item.label }}</ion-label>
+				<ion-icon slot="end" name="chevron-forward"></ion-icon>
+			</ion-item>
+		}
+	} @else {
+		<ion-item color="warning" class="ion-text-center ion-margin-top ion-padding">
+			<ion-icon name="warning-outline" color="dark" slot="start"></ion-icon>
+			<ion-label color="dark"> You don't have access. Please contact the admin. </ion-label>
+		</ion-item>
+	}
+</ion-list>
